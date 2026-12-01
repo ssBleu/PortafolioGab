@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --cyber-void: #07080c;
+    --cyber-panel: #0d1018;
+    --cyber-panel-elevated: #131824;
+    --cyber-lime: #d9ff00;
+    --cyber-cyan: #00f0ff;
+    --cyber-crimson: #ff2a6d;
+    --cyber-bone: #f2f4f8;
+    --cyber-muted: #8b93a7;
+    --font-display: 'Chakra Petch', sans-serif;
+    --font-sans: 'Space Grotesk', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html {
+    background-color: var(--cyber-void);
+    color: var(--cyber-bone);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--cyber-void);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-hud {
+  font-family: var(--font-mono);
+}
+
+.cyber-chamfer {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 18px) 0,
+    100% 18px,
+    100% 100%,
+    18px 100%,
+    0 calc(100% - 18px)
+  );
+}
+
+.cyber-chamfer-sm {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% 100%,
+    10px 100%,
+    0 calc(100% - 10px)
+  );
+}
+
+.cyber-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(0, 240, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 240, 255, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.cyber-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(0, 0, 0, 0.24) 3px,
+    rgba(0, 0, 0, 0.24) 4px
+  );
+}
+
+.glitch-text {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.glitch-trigger:hover .glitch-text::before,
+.glitch-text:hover::before {
+  opacity: 0.75;
+  color: var(--cyber-cyan);
+  transform: translate(-2px, 0);
+  clip-path: inset(12% 0 58% 0);
+  animation: cyber-glitch-top 0.36s steps(2, end) infinite;
+}
+
+.glitch-trigger:hover .glitch-text::after,
+.glitch-text:hover::after {
+  opacity: 0.75;
+  color: var(--cyber-crimson);
+  transform: translate(2px, 0);
+  clip-path: inset(60% 0 12% 0);
+  animation: cyber-glitch-bottom 0.36s steps(2, end) infinite;
+}
+
+@keyframes cyber-glitch-top {
+  0% {
+    clip-path: inset(12% 0 62% 0);
+    transform: translate(-2px, -1px);
+  }
+  50% {
+    clip-path: inset(38% 0 34% 0);
+    transform: translate(2px, 1px);
+  }
+  100% {
+    clip-path: inset(8% 0 70% 0);
+    transform: translate(-1px, 0);
+  }
+}
+
+@keyframes cyber-glitch-bottom {
+  0% {
+    clip-path: inset(66% 0 10% 0);
+    transform: translate(2px, 1px);
+  }
+  50% {
+    clip-path: inset(48% 0 28% 0);
+    transform: translate(-2px, -1px);
+  }
+  100% {
+    clip-path: inset(72% 0 8% 0);
+    transform: translate(1px, 0);
+  }
+}
+
+@keyframes cyber-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-cyber-marquee {
+  display: flex;
+  width: max-content;
+  animation: cyber-marquee 26s linear infinite;
+}
+
+.animate-cyber-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes cyber-pulse-scan {
+  0%,
+  100% {
+    transform: translateY(-10%);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translateY(110%);
+    opacity: 0.45;
+  }
+}
+
+.animate-hud-sweep {
+  animation: cyber-pulse-scan 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cyber-marquee,
+  .animate-hud-sweep,
+  .glitch-text::before,
+  .glitch-text::after {
+    animation: none !important;
+  }
+}
