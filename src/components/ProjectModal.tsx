@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, X } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, X } from 'lucide-react';
 import { PROJECTS, type ProjectCase } from '../data/portfolio';
 import { ProjectVisual } from './ProjectVisual';
 
@@ -16,6 +16,20 @@ export function ProjectModal({
   onSelectProject,
   onStartBriefFromProject,
 }: ProjectModalProps) {
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (!project) return;
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    closeButtonRef.current?.focus();
+
+    return () => {
+      previousFocusRef.current?.focus?.();
+    };
+  }, [Boolean(project)]);
+
   useEffect(() => {
     if (!project) return;
     const currentIndex = PROJECTS.findIndex((p) => p.id === project.id);
@@ -23,9 +37,33 @@ export function ProjectModal({
     const next = PROJECTS[(currentIndex + 1) % PROJECTS.length];
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
-      else if (event.key === 'ArrowLeft') onSelectProject(prev);
-      else if (event.key === 'ArrowRight') onSelectProject(next);
+      if (event.key === 'Escape') {
+        onClose();
+        return;
+      }
+      if (event.key === 'ArrowLeft') {
+        onSelectProject(prev);
+        return;
+      }
+      if (event.key === 'ArrowRight') {
+        onSelectProject(next);
+        return;
+      }
+      if (event.key === 'Tab' && dialogRef.current) {
+        const focusables = dialogRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
     };
 
     window.addEventListener('keydown', handleKeyDown);
@@ -52,6 +90,7 @@ export function ProjectModal({
       onClick={onClose}
     >
       <div
+        ref={dialogRef}
         onClick={(e) => e.stopPropagation()}
         className="relative max-h-[92vh] w-full max-w-5xl overflow-y-auto rounded-3xl border border-[var(--hairline-strong)] bg-[var(--surface-elevated)]/95 p-5 shadow-2xl backdrop-blur-xl sm:p-10"
       >
@@ -60,13 +99,14 @@ export function ProjectModal({
             {project.index} · {project.category} · {project.year}
           </div>
           <button
+            ref={closeButtonRef}
             type="button"
             onClick={onClose}
             aria-label="Cerrar caso de estudio"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--hairline-strong)] px-3 py-1 text-xs text-[var(--ink)] transition-colors hover:border-[var(--scene-accent)] hover:text-[var(--scene-accent)]"
+            className="cyber-btn-ghost px-3.5 py-1.5 text-[11px]"
           >
             <X className="h-3.5 w-3.5" />
-            <span>Cerrar</span>
+            <span>ESC</span>
           </button>
         </div>
 
@@ -76,19 +116,32 @@ export function ProjectModal({
               <p className="text-xs text-[var(--ink-muted)]">{project.client}</p>
               <h3
                 id="modal-project-title"
-                className="mt-1 text-3xl font-semibold tracking-tight text-[var(--ink)] sm:text-4xl"
+                className="mt-1 font-display text-3xl font-bold tracking-[-0.02em] text-[var(--ink)] sm:text-4xl"
               >
                 {project.title}
               </h3>
             </div>
-            <button
-              type="button"
-              onClick={() => onStartBriefFromProject(project.category)}
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--scene-accent-bg)] px-5 py-2 text-xs font-semibold text-[var(--scene-accent-ink)] transition-transform hover:-translate-y-0.5"
-            >
-              <span>Proyecto similar</span>
-              <ArrowUpRight className="h-4 w-4" />
-            </button>
+            <div className="flex flex-wrap items-center gap-3">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="cyber-btn-ghost px-4 py-2.5 text-xs"
+                >
+                  <span>Ver proyecto</span>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              )}
+              <button
+                type="button"
+                onClick={() => onStartBriefFromProject(project.category)}
+                className="cyber-btn-primary px-5 py-2.5 text-xs"
+              >
+                <span>Proyecto similar</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </button>
+            </div>
           </div>
 
           <div className="mt-6 aspect-[16/9] overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--media-frame)]">
@@ -138,18 +191,18 @@ export function ProjectModal({
             <button
               type="button"
               onClick={() => onSelectProject(prevProject)}
-              className="inline-flex items-center gap-2 text-xs text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"
+              className="cyber-btn-ghost px-3 py-1.5 text-[11px]"
             >
-              <ArrowLeft className="h-4 w-4" />
+              <ArrowLeft className="h-3.5 w-3.5" />
               <span>{prevProject.title}</span>
             </button>
             <button
               type="button"
               onClick={() => onSelectProject(nextProject)}
-              className="inline-flex items-center gap-2 text-xs text-[var(--ink-muted)] transition-colors hover:text-[var(--scene-accent)]"
+              className="cyber-btn-ghost px-3 py-1.5 text-[11px]"
             >
               <span>{nextProject.title}</span>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </div>
         </div>

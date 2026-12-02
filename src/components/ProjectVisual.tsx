@@ -201,7 +201,7 @@ function SolarisPrismArtwork() {
           strokeWidth="1"
           strokeDasharray="4 8"
         />
-        <circle cx="400" cy="250" r="136" fill="none" stroke="rgba(217,255,0,0.28)" strokeWidth="1" />
+        <circle cx="400" cy="250" r="136" fill="none" stroke="rgba(197,210,255,0.3)" strokeWidth="1" />
         <ellipse
           cx="400"
           cy="250"
@@ -229,14 +229,14 @@ function SolarisPrismArtwork() {
         <polygon
           points="530,185 400,262 400,434 505,328"
           fill="#0E0E12"
-          stroke="#D9FF00"
+          stroke="#C5D2FF"
           strokeOpacity="0.65"
           strokeWidth="1.4"
         />
 
         <polygon
           points="400,136 462,216 400,322 338,216"
-          fill="rgba(217,255,0,0.08)"
+          fill="rgba(197,210,255,0.12)"
           stroke="#F3F3EF"
           strokeOpacity="0.45"
           strokeWidth="1"
@@ -244,7 +244,7 @@ function SolarisPrismArtwork() {
         <line x1="400" y1="66" x2="400" y2="434" stroke="#F3F3EF" strokeOpacity="0.3" strokeWidth="1" />
 
         <path d="M96 90 H120 M108 78 V102" stroke="rgba(243,243,239,0.35)" strokeWidth="1" />
-        <path d="M680 404 H704 M692 392 V416" stroke="#D9FF00" strokeOpacity="0.6" strokeWidth="1" />
+        <path d="M680 404 H704 M692 392 V416" stroke="#C5D2FF" strokeOpacity="0.7" strokeWidth="1" />
       </svg>
     </div>
   );

@@ -29,7 +29,7 @@ export function ProjectSceneStage({
 
       <div className="mt-10 grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
         <div className={`lg:col-span-5 ${reversed ? 'lg:order-2' : ''}`}>
-          <h2 className="scroll-blur blur-delay-2 text-[clamp(2rem,3.9vw,4.5rem)] font-semibold leading-[1.04] tracking-tight text-[var(--ink)]">
+          <h2 className="scroll-blur blur-delay-2 font-display text-[clamp(2rem,3.8vw,4.35rem)] font-bold leading-[1.03] tracking-[-0.025em] text-[var(--ink)]">
             {project.title}
           </h2>
 
@@ -41,7 +41,7 @@ export function ProjectSceneStage({
             <button
               type="button"
               onClick={() => onOpenModal(project)}
-              className="group inline-flex items-center gap-2 rounded-full bg-[var(--scene-accent-bg)] px-5 py-2.5 text-xs font-semibold text-[var(--scene-accent-ink)] transition-transform hover:-translate-y-0.5 xl:px-6 xl:py-3 xl:text-sm"
+              className="cyber-btn-primary group px-5 py-2.5 text-xs xl:px-6 xl:py-3"
             >
               <span>Ver caso completo</span>
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

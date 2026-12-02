@@ -16,9 +16,7 @@ export function HeroSection({ onJumpToSection }: HeroSectionProps) {
     setPointer({ x, y, active: true });
   };
 
-  const sansWeight = pointer.active ? Math.round(460 + (pointer.x / 100) * 280) : 600;
-  const serifWeight = pointer.active ? Math.round(320 + (pointer.x / 100) * 340) : 420;
-  const serifSoft = pointer.active ? Math.round((1 - pointer.y / 100) * 100) : 55;
+  const displayWeight = pointer.active ? Math.round(500 + (pointer.x / 100) * 300) : 700;
 
   return (
     <div
@@ -32,31 +30,27 @@ export function HeroSection({ onJumpToSection }: HeroSectionProps) {
             {DESIGNER_PROFILE.role} · {DESIGNER_PROFILE.location}
           </p>
 
-          <h1
-            className="scroll-blur blur-delay-2 mt-6 text-[clamp(2.35rem,5vw,5.75rem)] leading-[1.02] tracking-[-0.032em] text-[var(--ink)] transition-[font-variation-settings] duration-200 ease-out"
-            style={{ fontVariationSettings: `'wght' ${sansWeight}` }}
-          >
-            Diseño sistemas visuales con{' '}
+          <h1 className="scroll-blur blur-delay-2 mt-6 text-[clamp(2.1rem,4.3vw,5rem)] font-normal leading-[1.06] tracking-[-0.03em] text-[var(--ink)]">
+            Diseño sistemas visuales con
             <span
-              className="font-editorial text-[1.09em] italic text-[var(--scene-accent)] transition-[font-variation-settings,color] duration-200 ease-out"
+              className="font-display mt-1 block whitespace-nowrap text-[clamp(1.4rem,3.3vw,4rem)] leading-[1.04] tracking-[-0.03em] text-[var(--scene-accent)] transition-[font-variation-settings,color] duration-200 ease-out"
               style={{
-                fontVariationSettings: `'wght' ${serifWeight}, 'SOFT' ${serifSoft}, 'opsz' 72`,
+                fontVariationSettings: `'wght' ${displayWeight}`,
               }}
             >
-              precisión editorial
+              precisión editorial.
             </span>
-            .
           </h1>
 
           <p className="scroll-blur blur-delay-3 mt-6 max-w-xl text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base xl:max-w-2xl xl:text-lg">
             {DESIGNER_PROFILE.tagline}
           </p>
 
-          <div className="scroll-blur blur-delay-4 mt-9 flex flex-wrap items-center gap-6">
+          <div className="scroll-blur blur-delay-4 mt-9 flex flex-wrap items-center gap-4">
             <button
               type="button"
               onClick={() => onJumpToSection('obras')}
-              className="group inline-flex items-center gap-2 rounded-full bg-[var(--scene-accent-bg)] px-6 py-2.5 text-xs font-semibold text-[var(--scene-accent-ink)] transition-transform hover:-translate-y-0.5 xl:px-7 xl:py-3 xl:text-sm"
+              className="cyber-btn-primary group px-6 py-3 text-xs xl:px-7 xl:py-3.5"
             >
               <span>Explorar obras</span>
               <ArrowDownRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
@@ -65,9 +59,10 @@ export function HeroSection({ onJumpToSection }: HeroSectionProps) {
             <button
               type="button"
               onClick={() => onJumpToSection('contacto')}
-              className="text-sm text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)] xl:text-base"
+              className="cyber-btn-ghost px-5 py-3 text-xs xl:px-6 xl:py-3.5"
             >
-              Iniciar conversación →
+              <span>Iniciar conversación</span>
+              <span className="text-[var(--scene-accent)]">-&gt;</span>
             </button>
           </div>
         </div>

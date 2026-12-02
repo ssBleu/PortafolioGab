@@ -11,6 +11,8 @@ import { ProjectModal } from './components/ProjectModal';
 import { ProjectSceneStage } from './components/ProjectSceneStage';
 import { DEFAULT_ATMOSPHERE, PROJECTS, type ProjectCase } from './data/portfolio';
 
+const THEME_STORAGE_KEY = 'gg-portfolio-theme';
+
 const CHAPTERS: ChapterMeta[] = [
   { id: 'portada', index: '00', label: 'Portada', subtitle: 'Intro' },
   ...PROJECTS.map((project, idx) => ({
@@ -23,10 +25,20 @@ const CHAPTERS: ChapterMeta[] = [
   { id: 'contacto', index: '06', label: 'Contacto', subtitle: 'Brief' },
 ];
 
+function getInitialTheme(): ThemeMode {
+  try {
+    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === 'paper' || saved === 'ink') return saved;
+  } catch {
+    // Ignore storage errors in restricted environments
+  }
+  return 'ink';
+}
+
 export function App() {
   const [activeChapter, setActiveChapter] = useState(0);
   const [heroMounted, setHeroMounted] = useState(false);
-  const [theme, setTheme] = useState<ThemeMode>('ink');
+  const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
   const [selectedProject, setSelectedProject] = useState<ProjectCase | null>(null);
   const [preselectedScope, setPreselectedScope] = useState('');
 
@@ -53,6 +65,11 @@ export function App() {
     document.documentElement.setAttribute('data-theme', theme);
     const meta = document.querySelector('meta[name="theme-color"]');
     meta?.setAttribute('content', theme === 'ink' ? '#0A0B0E' : '#F4F2EC');
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Ignore storage errors
+    }
   }, [theme]);
 
   const jumpToSection = useCallback((sectionId: string) => {
@@ -71,6 +88,19 @@ export function App() {
       behavior: 'smooth',
     });
   }, []);
+
+  const stepChapter = useCallback(
+    (delta: -1 | 1) => {
+      const nextIdx = Math.max(
+        0,
+        Math.min(CHAPTERS.length - 1, activeChapterRef.current + delta),
+      );
+      if (nextIdx !== activeChapterRef.current) {
+        jumpToSection(CHAPTERS[nextIdx].id);
+      }
+    },
+    [jumpToSection],
+  );
 
   useEffect(() => {
     const container = scrollRef.current;
@@ -144,27 +174,17 @@ export function App() {
         event.key === 'PageDown' ||
         (event.key === ' ' && tag !== 'BUTTON' && tag !== 'A')
       ) {
-        const delta = event.key === ' ' && event.shiftKey ? -1 : 1;
-        const nextIdx = Math.max(
-          0,
-          Math.min(CHAPTERS.length - 1, activeChapterRef.current + delta),
-        );
-        if (nextIdx !== activeChapterRef.current) {
-          event.preventDefault();
-          jumpToSection(CHAPTERS[nextIdx].id);
-        }
+        event.preventDefault();
+        stepChapter(event.key === ' ' && event.shiftKey ? -1 : 1);
       } else if (event.key === 'ArrowUp' || event.key === 'PageUp') {
-        const prevIdx = Math.max(0, activeChapterRef.current - 1);
-        if (prevIdx !== activeChapterRef.current) {
-          event.preventDefault();
-          jumpToSection(CHAPTERS[prevIdx].id);
-        }
+        event.preventDefault();
+        stepChapter(-1);
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [jumpToSection, selectedProject]);
+  }, [selectedProject, stepChapter]);
 
   const handleStartBriefFromProject = (category: string) => {
     setSelectedProject(null);
@@ -195,6 +215,7 @@ export function App() {
           background: `radial-gradient(ellipse 82% 65% at 56% 14%, ${glowColor}, transparent 75%)`,
         }}
       />
+      <div aria-hidden="true" className="film-grain pointer-events-none fixed inset-0 z-10" />
 
       <main
         ref={scrollRef}
@@ -254,6 +275,7 @@ export function App() {
         theme={theme}
         onToggleTheme={() => setTheme((prev) => (prev === 'ink' ? 'paper' : 'ink'))}
         onSelectChapter={jumpToSection}
+        onStepChapter={stepChapter}
       />
 
       <ProjectModal

@@ -11,9 +11,9 @@ export function AboutTimelineSection() {
           <p className="scroll-blur blur-delay-1 font-mono-hud text-[11px] uppercase tracking-[0.18em] text-[var(--ink-muted)] xl:text-xs">
             Perfil &amp; Enfoque
           </p>
-          <h2 className="scroll-blur blur-delay-2 mt-3 text-[clamp(1.9rem,3.1vw,3.4rem)] font-semibold leading-tight tracking-tight text-[var(--ink)]">
+          <h2 className="scroll-blur blur-delay-2 mt-3 text-[clamp(1.9rem,3.1vw,3.35rem)] font-normal leading-tight tracking-tight text-[var(--ink)]">
             Menos ruido,{' '}
-            <span className="font-editorial text-[1.08em] font-normal italic text-[var(--scene-accent)]">
+            <span className="font-display font-bold tracking-[-0.02em] text-[var(--scene-accent)]">
               más criterio
             </span>
             .

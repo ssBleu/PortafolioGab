@@ -149,7 +149,7 @@ export function ContactFooterSection({ preselectedScope }: ContactFooterSectionP
           </p>
           <p className="mt-3 max-w-3xl text-2xl font-medium leading-snug text-[var(--ink)] sm:text-3xl xl:text-4xl">
             &ldquo;Hola Gabriela, busco ayuda en{' '}
-            <span className="font-editorial italic text-[var(--scene-accent)]">
+            <span className="font-display font-bold text-[var(--scene-accent)]">
               {selectedScope}
             </span>{' '}
             para{' '}
@@ -158,10 +158,10 @@ export function ContactFooterSection({ preselectedScope }: ContactFooterSectionP
             </span>{' '}
             ({selectedTimeline}). Escríbeme a {senderEmail}.&rdquo;
           </p>
-          <div className="mt-7 flex flex-wrap items-center gap-5">
+          <div className="mt-7 flex flex-wrap items-center gap-4">
             <a
               href={mailtoHref}
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--scene-accent-bg)] px-6 py-2.5 text-xs font-semibold text-[var(--scene-accent-ink)] xl:px-7 xl:py-3 xl:text-sm"
+              className="cyber-btn-primary px-6 py-2.5 text-xs xl:px-7 xl:py-3"
             >
               <span>Abrir en correo</span>
               <ArrowUpRight className="h-4 w-4" />
@@ -169,9 +169,9 @@ export function ContactFooterSection({ preselectedScope }: ContactFooterSectionP
             <button
               type="button"
               onClick={() => setSubmitted(false)}
-              className="text-xs text-[var(--ink-muted)] hover:text-[var(--ink)] xl:text-sm"
+              className="cyber-btn-ghost px-4 py-2.5 text-xs"
             >
-              Editar consulta
+              <span>Editar consulta</span>
             </button>
           </div>
         </div>
@@ -219,7 +219,7 @@ export function ContactFooterSection({ preselectedScope }: ContactFooterSectionP
           <div className="scroll-blur blur-delay-3 mt-10 flex flex-wrap items-center gap-6">
             <button
               type="submit"
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--scene-accent-bg)] px-6 py-2.5 text-xs font-semibold text-[var(--scene-accent-ink)] transition-transform hover:-translate-y-0.5 xl:px-7 xl:py-3 xl:text-sm"
+              className="cyber-btn-primary px-6 py-2.5 text-xs xl:px-7 xl:py-3"
             >
               <span>Preparar envío</span>
               <ArrowUpRight className="h-4 w-4" />
@@ -236,7 +236,7 @@ export function ContactFooterSection({ preselectedScope }: ContactFooterSectionP
                 type="button"
                 onClick={handleCopyEmail}
                 aria-label="Copiar correo"
-                className="inline-flex items-center gap-1 rounded-full border border-[var(--hairline)] px-2.5 py-1 font-mono-hud text-[10px] text-[var(--ink-muted)] transition-colors hover:border-[var(--scene-accent)] hover:text-[var(--scene-accent)]"
+                className="cyber-btn-ghost px-3 py-1.5 text-[10px]"
               >
                 {copiedEmail ? (
                   <>
@@ -244,7 +244,10 @@ export function ContactFooterSection({ preselectedScope }: ContactFooterSectionP
                     <span className="text-[var(--scene-accent)]">Copiado</span>
                   </>
                 ) : (
-                  <Copy className="h-3 w-3" />
+                  <>
+                    <Copy className="h-3 w-3" />
+                    <span>Copiar</span>
+                  </>
                 )}
               </button>
             </div>

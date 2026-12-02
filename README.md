@@ -1,13 +1,13 @@
-# Portafolio Ciberpunk — Gabriela Gatez (GATEZ-09)
+# Portafolio Editorial Ciberpunk — Gabriela Gatez
 
-Propuesta de portafolio digital con estética **Cyber-Editorial / Neo-Tokyo** pensada para diseñadora UI/UX, directora de arte o product designer. Listo para desplegar y compartir como demo en vivo.
+Propuesta de portafolio digital minimalista con detalles ciberpunk (botones biselados en cristal translúcido, tipografía variable `Syne` + `Space Grotesk` + `JetBrains Mono`, navegación bloque a bloque con entrada difuminada y modo **Tinta / Papel**). Listo para desplegar y compartir como demo en vivo.
 
 ## Personalización rápida (2 minutos)
 
-Edita un único archivo: `src/data/portfolio.ts`
-- Cambia nombre, alias, rol, bio, correo y redes en `DESIGNER_PROFILE`.
-- Reemplaza o agrega proyectos en `PROJECTS` y experiencia en `TIMELINE`.
-- Sustituye las imágenes en `public/images/` si deseas usar tus propias capturas o retrato.
+Edita `src/data/portfolio.ts`:
+- Cambia nombre, rol, ubicación, bio, correo y redes en `DESIGNER_PROFILE`.
+- Reemplaza o agrega casos en `PROJECTS` (incluye `atmosphere` y campo opcional `liveUrl`), disciplinas en `DISCIPLINES` y experiencia en `TIMELINE`.
+- Sustituye `public/images/gabriela-gatez.jpg` por el retrato definitivo (también hay un retrato ciberpunk de muestra en `public/images/hero-designer.jpg`).
 
 ## Desarrollo local
 
@@ -22,8 +22,8 @@ npm run dev
 npm run build
 ```
 
-## Opciones rápidas de despliegue
+## Despliegue rápido
 
-- **Vercel (1 comando):** `npx vercel --prod` (ya incluye `vercel.json`).
-- **Netlify Drop (sin CLI):** ejecuta `npm run build` y arrastra la carpeta `dist/` a `https://app.netlify.com/drop` (o conecta el repo con `netlify.toml`).
-- **GitHub Pages:** sube el repositorio a GitHub en la rama `main` y habilita *Settings -> Pages -> Source: GitHub Actions* (ya incluye `.github/workflows/deploy.yml` y `base: './'` en `vite.config.ts`).
+- **Vercel:** `npx vercel --prod` (incluye `vercel.json`) o conecta tu repositorio en `https://vercel.com/new`.
+- **Netlify Drop:** ejecuta `npm run build` y arrastra `dist/` a `https://app.netlify.com/drop` (incluye `netlify.toml`).
+- **GitHub Pages:** sube el repositorio en `main` y habilita *Settings -> Pages -> Source: GitHub Actions* (incluye `.github/workflows/deploy.yml` y `base: './'` en `vite.config.ts`).

@@ -30,6 +30,7 @@ export interface ProjectCase {
   solution: string;
   deliverables: string[];
   metrics: { label: string; value: string }[];
+  liveUrl?: string;
 }
 
 export interface DisciplineItem {
