@@ -2,6 +2,7 @@ import type { ProjectCase } from '../data/portfolio';
 
 interface ProjectVisualProps {
   project: ProjectCase;
+  className?: string;
 }
 
 function KineticSynthArtwork() {
@@ -12,147 +13,137 @@ function KineticSynthArtwork() {
   const pads = Array.from({ length: 16 }, (_, idx) => idx);
 
   return (
-    <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#06080E] p-4 transition-transform duration-700 group-hover:scale-[1.03]">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-[radial-gradient(circle_at_30%_25%,rgba(217,255,0,0.16),transparent_48%),radial-gradient(circle_at_75%_80%,rgba(0,240,255,0.16),transparent_50%)]"
-      />
+    <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#0A0A0D] p-4">
       <svg
         viewBox="0 0 800 500"
-        className="relative h-full w-full drop-shadow-[0_24px_45px_rgba(0,0,0,0.85)]"
+        className="h-full w-full"
         role="img"
         aria-label="Ilustración técnica de sintetizador modular KINETIC SYNTH X1"
       >
         <defs>
-          <linearGradient id="synthBody" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#1B202C" />
-            <stop offset="55%" stopColor="#0E121B" />
-            <stop offset="100%" stopColor="#080A0F" />
-          </linearGradient>
-          <linearGradient id="oledScreen" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#06121A" />
-            <stop offset="100%" stopColor="#03070B" />
-          </linearGradient>
-          <linearGradient id="waveStroke" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#00F0FF" />
-            <stop offset="55%" stopColor="#D9FF00" />
-            <stop offset="100%" stopColor="#00F0FF" />
+          <linearGradient id="synthChassis" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#1B1B20" />
+            <stop offset="100%" stopColor="#0C0C0F" />
           </linearGradient>
         </defs>
 
-        {/* Chassis */}
-        <polygon
-          points="75,65 700,65 735,100 735,435 105,435 75,405"
-          fill="url(#synthBody)"
-          stroke="#2A3347"
-          strokeWidth="2"
+        <rect
+          x="76"
+          y="66"
+          width="648"
+          height="368"
+          rx="6"
+          fill="url(#synthChassis)"
+          stroke="rgba(243,243,239,0.16)"
+          strokeWidth="1.5"
         />
-        <polygon
-          points="90,80 692,80 720,108 720,420 112,420 90,398"
-          fill="#0B0E16"
-          stroke="rgba(255,255,255,0.08)"
+        <rect
+          x="94"
+          y="84"
+          width="612"
+          height="332"
+          rx="4"
+          fill="#0E0E12"
+          stroke="rgba(243,243,239,0.08)"
           strokeWidth="1"
         />
 
-        {/* Top Header Strip */}
-        <rect x="118" y="98" width="12" height="12" fill="#D9FF00" />
-        <rect x="138" y="102" width="90" height="4" fill="#3B455E" />
-        <rect x="598" y="100" width="94" height="8" rx="2" fill="#131B29" />
-        <circle cx="672" cy="104" r="3" fill="#00F0FF" />
-        <circle cx="656" cy="104" r="3" fill="#D9FF00" />
+        <rect x="118" y="102" width="12" height="10" fill="#D9FF00" />
+        <rect x="138" y="105" width="96" height="4" fill="#32333A" />
+        <circle cx="672" cy="107" r="3.5" fill="#D9FF00" />
+        <circle cx="654" cy="107" r="3.5" fill="#4B4D57" />
 
-        {/* OLED Spectrum Display */}
         <rect
           x="118"
-          y="128"
+          y="130"
           width="340"
-          height="148"
-          rx="6"
-          fill="url(#oledScreen)"
-          stroke="#00F0FF"
-          strokeOpacity="0.45"
-          strokeWidth="1.5"
+          height="146"
+          rx="4"
+          fill="#070709"
+          stroke="rgba(243,243,239,0.22)"
+          strokeWidth="1.2"
         />
-        <line x1="118" y1="202" x2="458" y2="202" stroke="#00F0FF" strokeOpacity="0.16" strokeDasharray="4 4" />
-        <line x1="288" y1="128" x2="288" y2="276" stroke="#00F0FF" strokeOpacity="0.16" strokeDasharray="4 4" />
+        <line
+          x1="118"
+          y1="203"
+          x2="458"
+          y2="203"
+          stroke="rgba(243,243,239,0.09)"
+          strokeDasharray="4 4"
+        />
+        <line
+          x1="288"
+          y1="130"
+          x2="288"
+          y2="276"
+          stroke="rgba(243,243,239,0.09)"
+          strokeDasharray="4 4"
+        />
 
-        {/* Spectrum Bars */}
         {waveBars.map((val, idx) => {
           const x = 136 + idx * 13;
-          const height = val * 0.95;
+          const height = val * 0.92;
           const y = 252 - height;
           return (
             <rect
               key={idx}
               x={x}
               y={y}
-              width="7"
+              width="6.5"
               height={height}
-              rx="1.5"
-              fill={idx % 3 === 0 ? '#D9FF00' : '#00F0FF'}
-              fillOpacity={0.82}
+              rx="1"
+              fill={idx % 4 === 0 ? '#D9FF00' : '#F3F3EF'}
+              fillOpacity={idx % 4 === 0 ? 0.95 : 0.45}
             />
           );
         })}
 
-        {/* Overlay Harmonic Curve */}
         <path
           d="M126 184 C162 140, 198 228, 240 164 C282 108, 322 224, 368 156 C400 118, 428 190, 450 166"
           fill="none"
-          stroke="url(#waveStroke)"
-          strokeWidth="2.5"
+          stroke="#D9FF00"
+          strokeWidth="2"
         />
 
-        {/* Rotary Encoders Matrix */}
         {knobs.map((idx) => {
           const col = idx % 3;
           const row = Math.floor(idx / 3);
           const cx = 518 + col * 80;
           const cy = 160 + row * 82;
           const angle = -135 + idx * 45;
+          const highlight = idx === 1 || idx === 4;
           return (
             <g key={idx}>
               <circle
                 cx={cx}
                 cy={cy}
-                r="26"
+                r="25"
                 fill="none"
-                stroke={idx % 2 === 0 ? '#D9FF00' : '#00F0FF'}
-                strokeOpacity="0.35"
-                strokeWidth="2.5"
-                strokeDasharray="118 46"
+                stroke={highlight ? '#D9FF00' : 'rgba(243,243,239,0.22)'}
+                strokeWidth="2"
+                strokeDasharray="114 44"
               />
-              <circle cx={cx} cy={cy} r="20" fill="#171C28" stroke="#39445C" strokeWidth="1.5" />
-              <circle cx={cx} cy={cy} r="14" fill="#0D111A" />
+              <circle cx={cx} cy={cy} r="19" fill="#17171C" stroke="#34353D" strokeWidth="1.2" />
               <g transform={`rotate(${angle} ${cx} ${cy})`}>
                 <rect
                   x={cx - 1.5}
-                  y={cy - 17}
+                  y={cy - 16}
                   width="3"
                   height="9"
                   rx="1"
-                  fill={idx % 2 === 0 ? '#D9FF00' : '#00F0FF'}
+                  fill={highlight ? '#D9FF00' : '#F3F3EF'}
                 />
               </g>
             </g>
           );
         })}
 
-        {/* Step Sequencer Tactile Pads */}
         {pads.map((idx) => {
           const col = idx % 8;
           const row = Math.floor(idx / 8);
           const x = 118 + col * 72;
           const y = 304 + row * 48;
-          const isLime = idx === 0 || idx === 3 || idx === 9 || idx === 13;
-          const isCyan = idx === 5 || idx === 7 || idx === 11;
-          const stroke = isLime ? '#D9FF00' : isCyan ? '#00F0FF' : '#293246';
-          const fill = isLime
-            ? 'rgba(217, 255, 0, 0.22)'
-            : isCyan
-              ? 'rgba(0, 240, 255, 0.18)'
-              : '#131824';
-
+          const isAccent = idx === 0 || idx === 3 || idx === 9 || idx === 13;
           return (
             <g key={idx}>
               <rect
@@ -160,18 +151,17 @@ function KineticSynthArtwork() {
                 y={y}
                 width="58"
                 height="34"
-                rx="4"
-                fill={fill}
-                stroke={stroke}
-                strokeWidth="1.5"
+                rx="3"
+                fill={isAccent ? 'rgba(217, 255, 0, 0.14)' : '#141418'}
+                stroke={isAccent ? '#D9FF00' : 'rgba(243,243,239,0.14)'}
+                strokeWidth="1.2"
               />
               <rect
                 x={x + 8}
                 y={y + 8}
                 width="14"
-                height="3"
-                rx="1"
-                fill={isLime ? '#D9FF00' : isCyan ? '#00F0FF' : '#3A4661'}
+                height="2.5"
+                fill={isAccent ? '#D9FF00' : '#4B4D57'}
               />
             </g>
           );
@@ -183,109 +173,90 @@ function KineticSynthArtwork() {
 
 function SolarisPrismArtwork() {
   return (
-    <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#06070C] transition-transform duration-700 group-hover:scale-[1.03]">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(0,240,255,0.22),transparent_52%),radial-gradient(circle_at_68%_65%,rgba(217,255,0,0.14),transparent_44%)]"
-      />
+    <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#0A0A0D]">
       <svg
         viewBox="0 0 800 500"
-        className="relative h-full w-full"
+        className="h-full w-full"
         role="img"
-        aria-label="Escultura 3D cromática e identidad visual SOLARIS BIOTECH"
+        aria-label="Escultura 3D minimalista para SOLARIS BIOTECH"
       >
         <defs>
-          <linearGradient id="chromeTop" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#F2F6FF" stopOpacity="0.92" />
-            <stop offset="40%" stopColor="#00F0FF" stopOpacity="0.72" />
-            <stop offset="100%" stopColor="#0C1420" stopOpacity="0.95" />
+          <linearGradient id="prismLight" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#F3F3EF" stopOpacity="0.9" />
+            <stop offset="50%" stopColor="#9EA2AC" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#141418" stopOpacity="0.95" />
           </linearGradient>
-          <linearGradient id="chromeSide" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#1B2838" stopOpacity="0.95" />
-            <stop offset="55%" stopColor="#0A1019" stopOpacity="0.98" />
-            <stop offset="100%" stopColor="#D9FF00" stopOpacity="0.45" />
-          </linearGradient>
-          <linearGradient id="laserEdge" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#00F0FF" />
-            <stop offset="50%" stopColor="#F2F4F8" />
-            <stop offset="100%" stopColor="#D9FF00" />
+          <linearGradient id="prismDark" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#23242B" />
+            <stop offset="100%" stopColor="#09090B" />
           </linearGradient>
         </defs>
 
-        {/* Orbital Reticles */}
         <circle
           cx="400"
           cy="250"
-          r="186"
+          r="184"
           fill="none"
-          stroke="rgba(0,240,255,0.18)"
+          stroke="rgba(243,243,239,0.12)"
           strokeWidth="1"
-          strokeDasharray="6 8"
+          strokeDasharray="4 8"
         />
-        <circle cx="400" cy="250" r="142" fill="none" stroke="rgba(217,255,0,0.18)" strokeWidth="1" />
+        <circle cx="400" cy="250" r="136" fill="none" stroke="rgba(217,255,0,0.28)" strokeWidth="1" />
         <ellipse
           cx="400"
           cy="250"
-          rx="235"
-          ry="74"
+          rx="232"
+          ry="72"
           transform="rotate(-22 400 250)"
           fill="none"
-          stroke="url(#laserEdge)"
-          strokeOpacity="0.6"
-          strokeWidth="1.5"
+          stroke="rgba(243,243,239,0.35)"
+          strokeWidth="1.2"
         />
 
-        {/* Faceted 3D Monolith Prism */}
         <polygon
           points="400,66 530,185 400,262 270,185"
-          fill="url(#chromeTop)"
-          stroke="#00F0FF"
-          strokeOpacity="0.65"
-          strokeWidth="1.5"
+          fill="url(#prismLight)"
+          stroke="#F3F3EF"
+          strokeOpacity="0.4"
+          strokeWidth="1.2"
         />
         <polygon
           points="270,185 400,262 400,434 295,328"
-          fill="url(#chromeSide)"
-          stroke="rgba(255,255,255,0.22)"
+          fill="url(#prismDark)"
+          stroke="rgba(243,243,239,0.2)"
           strokeWidth="1.2"
         />
         <polygon
           points="530,185 400,262 400,434 505,328"
-          fill="#0C111B"
+          fill="#0E0E12"
           stroke="#D9FF00"
-          strokeOpacity="0.55"
-          strokeWidth="1.5"
+          strokeOpacity="0.65"
+          strokeWidth="1.4"
         />
 
-        {/* Inner Core Refraction */}
         <polygon
           points="400,136 462,216 400,322 338,216"
-          fill="rgba(0,240,255,0.14)"
-          stroke="#F2F4F8"
-          strokeOpacity="0.55"
+          fill="rgba(217,255,0,0.08)"
+          stroke="#F3F3EF"
+          strokeOpacity="0.45"
           strokeWidth="1"
         />
-        <line x1="400" y1="66" x2="400" y2="434" stroke="#F2F4F8" strokeOpacity="0.38" strokeWidth="1" />
+        <line x1="400" y1="66" x2="400" y2="434" stroke="#F3F3EF" strokeOpacity="0.3" strokeWidth="1" />
 
-        {/* Caustic Light Beams */}
-        <polygon points="400,250 115,372 155,404" fill="rgba(0,240,255,0.12)" />
-        <polygon points="400,250 690,140 658,108" fill="rgba(217,255,0,0.1)" />
-
-        {/* Technical Corner Crosshairs */}
-        <path d="M96 90 H124 M110 76 V104" stroke="#00F0FF" strokeOpacity="0.5" strokeWidth="1.2" />
-        <path d="M676 404 H704 M690 390 V418" stroke="#D9FF00" strokeOpacity="0.5" strokeWidth="1.2" />
+        <path d="M96 90 H120 M108 78 V102" stroke="rgba(243,243,239,0.35)" strokeWidth="1" />
+        <path d="M680 404 H704 M692 392 V416" stroke="#D9FF00" strokeOpacity="0.6" strokeWidth="1" />
       </svg>
     </div>
   );
 }
 
-export function ProjectVisual({ project }: ProjectVisualProps) {
+export function ProjectVisual({ project, className = '' }: ProjectVisualProps) {
   if (project.image) {
     return (
       <img
         src={project.image}
         alt={`${project.title} — ${project.category}`}
-        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+        className={`h-full w-full object-cover ${className}`}
       />
     );
   }

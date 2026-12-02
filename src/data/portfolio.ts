@@ -5,29 +5,37 @@ export type ProjectCategory =
   | 'PRODUCTO'
   | 'BRANDING 3D';
 
+export interface SceneAtmosphere {
+  inkAccent: string;
+  inkAccentBg: string;
+  inkAccentOnBg: string;
+  inkGlow: string;
+  paperAccent: string;
+  paperAccentBg: string;
+  paperAccentOnBg: string;
+  paperGlow: string;
+}
+
 export interface ProjectCase {
   id: string;
-  code: string;
+  index: string;
   title: string;
   client: string;
   year: string;
   category: Exclude<ProjectCategory, 'TODOS'>;
-  accent: 'lime' | 'cyan' | 'crimson';
+  atmosphere: SceneAtmosphere;
   image: string;
   summary: string;
   challenge: string;
   solution: string;
   deliverables: string[];
   metrics: { label: string; value: string }[];
-  liveUrl?: string;
 }
 
-export interface ServiceModule {
-  code: string;
+export interface DisciplineItem {
+  index: string;
   title: string;
-  description: string;
-  stack: string[];
-  accent: 'lime' | 'cyan' | 'crimson';
+  detail: string;
 }
 
 export interface TimelineEntry {
@@ -35,92 +43,85 @@ export interface TimelineEntry {
   role: string;
   studio: string;
   location: string;
-  highlight: string;
 }
 
 export interface DesignerProfile {
   name: string;
-  alias: string;
-  nodeCode: string;
   role: string;
-  headlineTop: string;
-  headlineAccent: string;
-  headlineBottom: string;
+  location: string;
+  availability: string;
   tagline: string;
   bio: string;
-  availability: string;
-  location: string;
-  timezone: string;
   email: string;
   portrait: string;
-  stats: { value: string; label: string }[];
-  socials: { label: string; handle: string; url: string }[];
-  marqueeItems: string[];
+  portraitCaption: string;
+  socials: { label: string; url: string }[];
 }
+
+export const DEFAULT_ATMOSPHERE: SceneAtmosphere = {
+  inkAccent: '#D4F83D',
+  inkAccentBg: '#D4F83D',
+  inkAccentOnBg: '#0A0B0E',
+  inkGlow: 'rgba(212, 248, 61, 0.065)',
+  paperAccent: '#445A00',
+  paperAccentBg: '#D4F83D',
+  paperAccentOnBg: '#141518',
+  paperGlow: 'rgba(186, 222, 28, 0.18)',
+};
 
 /**
  * Configuracion central del portafolio.
- * Cambia estos datos para personalizar nombre, bio, proyectos y enlaces antes de desplegar.
+ * Edita este archivo para personalizar perfil, proyectos y enlaces.
  */
 export const DESIGNER_PROFILE: DesignerProfile = {
   name: 'Gabriela Gatez',
-  alias: 'GATEZ-09',
-  nodeCode: 'NODE // G.GATEZ_26',
-  role: 'Directora de Arte Digital · UI/UX · Sistemas Interactivos',
-  headlineTop: 'DISEÑO INTERFACES',
-  headlineAccent: 'DE ALTA TENSIÓN',
-  headlineBottom: 'PARA EL FUTURO PRÓXIMO.',
+  role: 'Directora de Arte & Product Designer',
+  location: 'Madrid / CDMX',
+  availability: 'Disponible para proyectos',
   tagline:
-    'Construyo productos digitales, direcciones de arte ciber-editoriales e identidades visuales con precisión industrial y carácter magnético.',
-  bio: 'Soy Gabriela Gatez (GATEZ-09), diseñadora multidisciplinaria especializada en traducir tecnología compleja en experiencias memorables. Combino sistemas de diseño escalables, tipografía cinética y estética ciberpunk de alto contraste para estudios, startups de IA, moda técnica y marcas culturales.',
-  availability: 'DISPONIBLE Q1–Q2',
-  location: 'MADRID / CDMX · REMOTO',
-  timezone: 'UTC-5 / CET',
+    'Diseño interfaces digitales, sistemas de marca y dirección visual donde el rigor editorial se encuentra con una estética futurista precisa.',
+  bio: 'Soy Gabriela Gatez, diseñadora multidisciplinaria enfocada en producto digital, identidad visual y dirección de arte. Trabajo con estudios, startups tecnológicas y marcas culturales para convertir ideas complejas en piezas claras, memorables y técnicamente impecables.',
   email: 'hola@gabrielagatez.studio',
   portrait: './images/gabriela-gatez.jpg',
-  stats: [
-    { value: '06+', label: 'Años diseñando producto & arte' },
-    { value: '34', label: 'Lanzamientos globales' },
-    { value: '04x', label: 'Menciones Awwwards / FWA' },
-  ],
+  portraitCaption: 'Gabriela Gatez — Retrato temporal',
   socials: [
-    { label: 'Behance', handle: '@gatez09.studio', url: 'https://www.behance.net' },
-    { label: 'Instagram', handle: '@gabrielagatez.art', url: 'https://www.instagram.com' },
-    { label: 'LinkedIn', handle: '/in/gabrielagatez-ux', url: 'https://www.linkedin.com' },
-    { label: 'Read.cv', handle: 'cv/ggatez', url: 'https://read.cv' },
-  ],
-  marqueeItems: [
-    'UI/UX FUTURISTA',
-    'DIRECCIÓN DE ARTE',
-    'DESIGN SYSTEMS',
-    'IDENTIDAD 3D',
-    'WEBGL & MOTION',
-    'INTERFACES ESPACIALES',
-    'MODA & TECHWEAR',
+    { label: 'Behance', url: 'https://www.behance.net' },
+    { label: 'Instagram', url: 'https://www.instagram.com' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com' },
+    { label: 'Read.cv', url: 'https://read.cv' },
   ],
 };
 
 export const PROJECTS: ProjectCase[] = [
   {
     id: 'neural-os',
-    code: 'CASE_01 // SYS.AR',
+    index: '01',
     title: 'NEURAL//OS 4.0',
     client: 'Kestrel Spatial Labs',
     year: '2026',
     category: 'UI/UX & OS',
-    accent: 'cyan',
+    atmosphere: {
+      inkAccent: '#48E5FF',
+      inkAccentBg: '#48E5FF',
+      inkAccentOnBg: '#0A0B0E',
+      inkGlow: 'rgba(72, 229, 255, 0.11)',
+      paperAccent: '#006878',
+      paperAccentBg: '#007C8F',
+      paperAccentOnBg: '#F4F2EC',
+      paperGlow: 'rgba(0, 148, 172, 0.14)',
+    },
     image: './images/project-neural-ui.jpg',
     summary:
-      'Sistema operativo espacial y HUD biométrico diseñado para visores AR industriales de baja latencia.',
+      'Sistema operativo espacial y telemetría biométrica para visores AR de baja latencia.',
     challenge:
-      'Los operadores necesitaban leer telemetría crítica en entornos oscuros sin fatiga visual ni saturación de elementos flotantes.',
+      'Los operadores necesitaban interpretar datos críticos en entornos oscuros sin fatiga visual ni saturación en pantalla.',
     solution:
-      'Arquitectura modular de cristal esmerilado con jerarquía cromática estricta (obsidiana + cian señal + lima de alerta) y micro-animaciones guiadas por mirada.',
+      'Arquitectura modular de cristal oscuro con jerarquía cromática estricta y micro-transiciones guiadas por enfoque.',
     deliverables: [
       'Design System Espacial',
-      'Prototipos interactivos 60fps',
+      'Prototipos interactivos',
       'Guía de ergonomía visual',
-      'Biblioteca de iconos vectoriales',
+      'Iconografía vectorial',
     ],
     metrics: [
       { label: 'Velocidad de lectura', value: '-42%' },
@@ -130,119 +131,134 @@ export const PROJECTS: ProjectCase[] = [
   },
   {
     id: 'kuro-protocol',
-    code: 'CASE_02 // EDITORIAL',
+    index: '02',
     title: 'KURO PROTOCOL',
     client: 'Kuro Apparel Tokyo',
     year: '2025',
     category: 'DIRECCIÓN DE ARTE',
-    accent: 'crimson',
+    atmosphere: {
+      inkAccent: '#FF5484',
+      inkAccentBg: '#FF5484',
+      inkAccentOnBg: '#0A0B0E',
+      inkGlow: 'rgba(255, 84, 132, 0.11)',
+      paperAccent: '#B51745',
+      paperAccentBg: '#B51745',
+      paperAccentOnBg: '#F4F2EC',
+      paperGlow: 'rgba(195, 30, 78, 0.12)',
+    },
     image: './images/project-kuro-fashion.jpg',
     summary:
-      'Dirección de arte digital y flagship e-commerce para una colección cápsula femenina de techwear modular.',
+      'Dirección de arte y tienda flagship editorial para colección cápsula femenina de techwear.',
     challenge:
-      'Romper la rigidez de las tiendas tradicionales de moda y transmitir la sensación táctil y arquitectónica de cada prenda técnica.',
+      'Romper la rigidez del e-commerce tradicional y transmitir el volumen y materialidad técnica de cada prenda.',
     solution:
-      'Lookbook interactivo en capítulos secuenciales, transiciones por recorte biselado, iluminación láser carmesí y fichas de producto tipo dossier técnico.',
+      'Lookbook secuencial por capítulos, fotografía arquitectónica de alto contraste y fichas minimalistas.',
     deliverables: [
-      'Dirección de Arte & Casting Visual',
-      'E-commerce Flagship UX/UI',
-      'Sistema tipográfico editorial',
-      'Kit social de lanzamiento',
+      'Dirección de Arte',
+      'E-commerce UX/UI',
+      'Sistema tipográfico',
+      'Kit de lanzamiento',
     ],
     metrics: [
       { label: 'Conversión drop', value: '+185%' },
-      { label: 'Tiempo en página', value: '04m 18s' },
+      { label: 'Tiempo medio', value: '04m 18s' },
       { label: 'Sold-out cápsula', value: '48 hrs' },
     ],
   },
   {
     id: 'kinetic-synth',
-    code: 'CASE_03 // HARDWARE',
+    index: '03',
     title: 'KINETIC SYNTH X1',
-    client: 'Vortex Audio Instruments',
+    client: 'Vortex Audio',
     year: '2025',
     category: 'PRODUCTO',
-    accent: 'lime',
+    atmosphere: {
+      inkAccent: '#D4F83D',
+      inkAccentBg: '#D4F83D',
+      inkAccentOnBg: '#0A0B0E',
+      inkGlow: 'rgba(212, 248, 61, 0.1)',
+      paperAccent: '#445A00',
+      paperAccentBg: '#D4F83D',
+      paperAccentOnBg: '#141518',
+      paperGlow: 'rgba(176, 212, 22, 0.18)',
+    },
     image: '',
     summary:
-      'Interfaz embebida OLED, mapeo táctil de hardware y compañero WebMIDI para sintetizador modular ciber-acústico.',
+      'Interfaz OLED embebida y compañero WebMIDI para sintetizador modular de escritorio.',
     challenge:
-      'Unificar la experiencia física de 24 potenciómetros con un visor digital compacto legible tanto en estudio como en directo.',
+      'Sincronizar 24 controles físicos con una pantalla compacta legible tanto en estudio como en vivo.',
     solution:
-      'Visualizador de espectros de alto contraste en lima ácido y cian, navegación por capas sin menús profundos y sincronización instantánea en navegador.',
+      'Visualizador espectral de alto contraste, navegación plana sin menús ocultos y respuesta instantánea.',
     deliverables: [
-      'UI Embebida de Hardware',
-      'App WebMIDI React',
-      'Iconografía acústica custom',
-      'Testing con productoras musicales',
+      'UI Embebida Hardware',
+      'Web App WebMIDI',
+      'Iconografía acústica',
+      'Testing con artistas',
     ],
     metrics: [
       { label: 'Latencia visual', value: '< 4 ms' },
       { label: 'Controles mapeados', value: '24 ch' },
-      { label: 'Satisfacción beta', value: '4.9 / 5' },
+      { label: 'Valoración beta', value: '4.9 / 5' },
     ],
   },
   {
     id: 'solaris-biotech',
-    code: 'CASE_04 // IDENTITY',
+    index: '04',
     title: 'SOLARIS BIOTECH',
     client: 'Solaris Bio-Interfaces',
     year: '2024',
     category: 'BRANDING 3D',
-    accent: 'cyan',
+    atmosphere: {
+      inkAccent: '#C5D2FF',
+      inkAccentBg: '#C5D2FF',
+      inkAccentOnBg: '#0A0B0E',
+      inkGlow: 'rgba(197, 210, 255, 0.11)',
+      paperAccent: '#2D3E78',
+      paperAccentBg: '#2D3E78',
+      paperAccentOnBg: '#F4F2EC',
+      paperGlow: 'rgba(65, 92, 175, 0.12)',
+    },
     image: '',
     summary:
-      'Rebranding integral, esculturas digitales 3D y sistema visual vivo para una firma de fotónica aplicada.',
+      'Rebranding integral, esculturas digitales 3D y sistema visual para firma de fotónica aplicada.',
     challenge:
-      'Alejar a una empresa deep-tech de los clichés médicos genéricos y posicionarla en una liga vanguardista y aspiracional.',
+      'Alejar una compañía deep-tech de la estética clínica genérica y posicionarla en una liga vanguardista.',
     solution:
-      'Identidad basada en refracciones de cromo líquido y vidrio ahumado, sistema reticular suizo con cortes ciberpunk y manual interactivo.',
+      'Identidad basada en refracciones monocromas, grilla suiza estricta y manual vivo para producto y prensa.',
     deliverables: [
-      'Identidad Visual & Logotipo',
-      'Esculturas & Renders 3D',
+      'Identidad & Logotipo',
+      'Dirección 3D',
       'Motion Guidelines',
-      'Web Corporativa Conceptual',
+      'Web Conceptual',
     ],
     metrics: [
       { label: 'Ronda Serie A', value: '$14M' },
-      { label: 'Piezas de marca', value: '60+' },
+      { label: 'Activos de marca', value: '60+' },
       { label: 'Prensa diseño', value: '8 medios' },
     ],
   },
 ];
 
-export const SERVICES: ServiceModule[] = [
+export const DISCIPLINES: DisciplineItem[] = [
   {
-    code: 'MOD_01',
-    title: 'Producto Digital & UI Futurista',
-    description:
-      'Interfaces web y apps con arquitectura de información impecable, micro-interacciones fluidas y estética oscura de alto contraste.',
-    stack: ['Figma', 'Design Systems', 'Prototipado', 'HUD UX'],
-    accent: 'lime',
+    index: '01',
+    title: 'Producto Digital & Design Systems',
+    detail: 'Arquitectura UI/UX, sistemas escalables en Figma e interfaces web claras.',
   },
   {
-    code: 'MOD_02',
-    title: 'Dirección de Arte & Campañas',
-    description:
-      'Conceptos visuales completos para lanzamientos culturales, editoriales de moda técnica, música electrónica y marcas tecnológicas.',
-    stack: ['Art Direction', 'Lookbooks', 'Key Visuals', 'Styling Digital'],
-    accent: 'crimson',
+    index: '02',
+    title: 'Dirección de Arte & Editorial',
+    detail: 'Concepto visual, lookbooks, key visuals y campañas de alto contraste.',
   },
   {
-    code: 'MOD_03',
-    title: 'Identidad Visual & 3D Motion',
-    description:
-      'Marcas con carácter propio: sistemas tipográficos modulares, piezas 3D en cromo/vidrio y activos listos para web y redes.',
-    stack: ['Branding', 'Blender / 3D', 'Kinetic Type', 'Motion Kit'],
-    accent: 'cyan',
+    index: '03',
+    title: 'Identidad Visual & 3D',
+    detail: 'Sistemas gráficos modulares, tipografía cinética y renders de producto.',
   },
   {
-    code: 'MOD_04',
-    title: 'Frontend Creativo & Web Interactiva',
-    description:
-      'Acompaño la implementación hasta producción para que cada corte, transición y tipografía se sienta exacta en el navegador.',
-    stack: ['React / TypeScript', 'Tailwind CSS', 'WebGL / Shaders', 'Performance'],
-    accent: 'lime',
+    index: '04',
+    title: 'Prototipado & Frontend Creativo',
+    detail: 'Acompañamiento hasta producción con foco en ritmo, escala y micro-interacción.',
   },
 ];
 
@@ -250,25 +266,28 @@ export const TIMELINE: TimelineEntry[] = [
   {
     period: '2024 — PRESENTE',
     role: 'Directora de Arte & Product Designer Independiente',
-    studio: 'GATEZ-09 Studio',
-    location: 'Remoto Global',
-    highlight:
-      'Lidero proyectos de identidad, producto digital y dirección visual para clientes en Europa, LATAM y Japón.',
+    studio: 'Studio Gabriela Gatez',
+    location: 'Remoto',
   },
   {
     period: '2022 — 2024',
     role: 'Senior UI/UX & Motion Designer',
     studio: 'Hyperion Interactive',
     location: 'Madrid',
-    highlight:
-      'Diseñé sistemas de diseño multi-plataforma, interfaces espaciales y flagships interactivas premiadas.',
   },
   {
     period: '2020 — 2022',
     role: 'Diseñadora Visual & Branding',
     studio: 'Néon Lab Collective',
     location: 'Ciudad de México',
-    highlight:
-      'Identidades visuales, portadas sonoras, campañas 3D y dirección estética para escena independiente y tech.',
   },
+];
+
+export const TOOLKIT = [
+  'Figma',
+  'Blender / 3D',
+  'After Effects',
+  'React & TypeScript',
+  'Tailwind CSS',
+  'WebGL / Shaders',
 ];
